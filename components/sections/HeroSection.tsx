@@ -1,5 +1,6 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import Image from 'next/image'
 import { Button } from '@/components/ui/Button'
@@ -27,6 +28,14 @@ const credentials = [
 
 export function HeroSection() {
   const prefersReduced = useReducedMotion()
+  const [hasMounted, setHasMounted] = useState(false)
+
+  useEffect(() => {
+    setHasMounted(true)
+  }, [])
+
+  // Only animate after client-side mount — prevents invisible content on SSR
+  const shouldAnimate = hasMounted && !prefersReduced
 
   return (
     <section
@@ -51,13 +60,13 @@ export function HeroSection() {
       <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-8 w-full pt-28 md:pt-36 pb-16 md:pb-24">
         <motion.div
           variants={stagger}
-          initial={prefersReduced ? 'visible' : 'hidden'}
+          initial={shouldAnimate ? 'hidden' : false}
           animate="visible"
           className="max-w-xl"
         >
           {/* Eyebrow + gold line */}
           <motion.p
-            variants={prefersReduced ? undefined : fadeUp}
+            variants={shouldAnimate ? fadeUp : undefined}
             transition={{ duration: 0.5 }}
             className="eyebrow text-accent mb-4"
           >
@@ -65,7 +74,7 @@ export function HeroSection() {
           </motion.p>
 
           <motion.div
-            variants={prefersReduced ? undefined : lineReveal}
+            variants={shouldAnimate ? lineReveal : undefined}
             transition={{ duration: 0.8, ease: 'easeOut' }}
             className="h-px w-12 bg-accent/60 origin-left mb-6"
           />
@@ -73,7 +82,7 @@ export function HeroSection() {
           {/* H1 */}
           <motion.h1
             id="hero-headline"
-            variants={prefersReduced ? undefined : fadeUp}
+            variants={shouldAnimate ? fadeUp : undefined}
             transition={{ duration: 0.6 }}
             className="font-heading text-display text-[#F7F4EF] leading-[1.1] tracking-[-0.02em] mb-5"
           >
@@ -83,7 +92,7 @@ export function HeroSection() {
 
           {/* Subheadline */}
           <motion.p
-            variants={prefersReduced ? undefined : fadeUp}
+            variants={shouldAnimate ? fadeUp : undefined}
             transition={{ duration: 0.5 }}
             className="text-lg text-[#F7F4EF]/70 leading-relaxed max-w-lg mb-8"
           >
@@ -94,7 +103,7 @@ export function HeroSection() {
 
           {/* CTA */}
           <motion.div
-            variants={prefersReduced ? undefined : fadeUp}
+            variants={shouldAnimate ? fadeUp : undefined}
             transition={{ duration: 0.5 }}
             className="mb-3"
           >
@@ -109,7 +118,7 @@ export function HeroSection() {
           </motion.div>
 
           <motion.p
-            variants={prefersReduced ? undefined : fadeUp}
+            variants={shouldAnimate ? fadeUp : undefined}
             transition={{ duration: 0.4 }}
             className="text-xs text-[#F7F4EF]/40 tracking-wide mb-10"
           >
@@ -118,7 +127,7 @@ export function HeroSection() {
 
           {/* Credentials — pill badges like About page */}
           <motion.div
-            variants={prefersReduced ? undefined : fadeUp}
+            variants={shouldAnimate ? fadeUp : undefined}
             transition={{ duration: 0.5 }}
             className="flex flex-wrap gap-2"
           >
